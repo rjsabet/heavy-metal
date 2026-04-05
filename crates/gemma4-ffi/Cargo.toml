@@ -1,0 +1,25 @@
+[package]
+name = "gemma4-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "UniFFI bindings for Gemma 4 runtime (iOS/macOS)"
+
+[lib]
+crate-type = ["cdylib", "staticlib", "lib"]
+name = "gemma4_ffi"
+
+[dependencies]
+# Internal crates
+gemma4-runtime.workspace = true
+gemma4-core.workspace = true
+
+# FFI
+uniffi.workspace = true
+
+# Async runtime for blocking bridge
+tokio = { workspace = true, features = ["rt-multi-thread"] }
+futures.workspace = true
+
+# Error handling
+thiserror.workspace = true

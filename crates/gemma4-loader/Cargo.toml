@@ -1,0 +1,37 @@
+[package]
+name = "gemma4-loader"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Model loading, downloading, and quantization for Gemma 4"
+
+[dependencies]
+# Weight loading
+safetensors.workspace = true
+memmap2.workspace = true
+half.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+
+# Async
+tokio.workspace = true
+futures.workspace = true
+
+# Networking
+reqwest.workspace = true
+sha2.workspace = true
+
+# Error handling
+thiserror.workspace = true
+
+# Logging
+tracing.workspace = true
+
+# Progress reporting
+indicatif.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util", "macros"] }
+tempfile = "3.10"

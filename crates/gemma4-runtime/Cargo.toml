@@ -1,0 +1,33 @@
+[package]
+name = "gemma4-runtime"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "High-level Gemma 4 runtime API"
+
+[dependencies]
+# Internal crates
+gemma4-core.workspace = true
+gemma4-loader.workspace = true
+
+# Tokenization
+tokenizers.workspace = true
+
+# Async
+tokio.workspace = true
+async-stream.workspace = true
+futures.workspace = true
+
+# Serialization
+serde.workspace = true
+serde_json.workspace = true
+
+# Error handling
+thiserror.workspace = true
+anyhow.workspace = true
+
+# Logging
+tracing.workspace = true
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util", "macros"] }
